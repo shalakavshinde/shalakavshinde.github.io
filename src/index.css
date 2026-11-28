@@ -1,10 +1,17 @@
+@import './styles/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply antialiased text-slate-900 bg-slate-50;
+    @apply antialiased text-ink bg-background;
+  }
+  /* Preflight would fall back to a non-palette gray for placeholders */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted);
   }
 }
 
@@ -13,37 +20,38 @@ html {
 }
 
 /* External text links (ExternalTextLink): colour/weight inherited at rest;
-   blue text + gold underline on hover/focus; gold ↗ always visible. */
+   navy text + gold underline on hover/focus; ↗ always visible in gold-text. */
 @layer components {
   .ext-link {
     @apply transition-colors rounded-sm;
   }
   .ext-link:hover,
   .ext-link:focus-visible {
-    @apply text-primary-600;
+    @apply text-navy;
   }
   .ext-link:hover .ext-link-text,
   .ext-link:focus-visible .ext-link-text {
     text-decoration-line: underline;
-    text-decoration-color: #C9A227;
+    text-decoration-color: var(--color-gold);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
   .ext-link:focus-visible {
-    @apply outline-none ring-2 ring-primary-600 ring-offset-2;
+    @apply outline-none ring-2 ring-navy ring-offset-2;
   }
   .ext-link-icon {
-    color: #C9A227;
+    /* The ↗ is a text glyph, so it uses gold-text (gold fails contrast as text) */
+    color: var(--color-gold-text);
     font-size: 0.8em;
   }
 
-  /* Dash-dot blueprint line (14px dash, 4px gap, 2px dot, 4px gap), navy at 20% */
+  /* Dash-dot blueprint line (14px dash, 4px gap, 2px dot, 4px gap) */
   .blueprint-rail {
     background-image: repeating-linear-gradient(
       to bottom,
-      rgb(30 58 138 / 0.2) 0 14px,
+      var(--color-navy-tint) 0 14px,
       transparent 14px 18px,
-      rgb(30 58 138 / 0.2) 18px 20px,
+      var(--color-navy-tint) 18px 20px,
       transparent 20px 24px
     );
   }

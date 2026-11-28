@@ -17,19 +17,19 @@ const problemIcons: Record<string, React.ReactNode> = {
 
 export const CaseStudies: React.FC<CaseStudiesProps> = ({ problems, intro }) => {
   return (
-    <section id="impact" className="py-24 bg-slate-50/70">
+    <section id="impact" className="py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">
-          <h2 className="text-base text-primary-600 font-semibold tracking-wide uppercase">Industry Impact</h2>
-          <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-base text-navy font-semibold tracking-wide uppercase">Industry Impact</h2>
+          <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-ink sm:text-4xl">
             Industrial Problems I Solve
           </p>
         </div>
 
         {/* Intro Paragraph */}
         <div className="max-w-4xl mx-auto mb-16">
-          <p className="text-lg text-slate-600 leading-relaxed text-center">
+          <p className="text-lg text-body leading-relaxed text-center">
             {intro}
           </p>
         </div>
@@ -39,12 +39,12 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ problems, intro }) => 
           {problems.map((problem, idx) => (
             <div
               key={problem.id}
-              className="group bg-white rounded-2xl shadow-sm border border-slate-200 p-8 transition-all duration-300 hover:shadow-lg hover:border-primary-200 hover:-translate-y-1 relative overflow-hidden"
+              className="group bg-surface rounded-2xl shadow-sm border border-border p-8 transition-all duration-300 hover:shadow-lg hover:border-navy-tint hover:-translate-y-1 relative overflow-hidden"
             >
               {/* Subtle background number */}
               <div
                 aria-hidden="true"
-                className="absolute -right-4 -top-4 text-[8rem] font-black text-slate-50 leading-none select-none pointer-events-none transition-colors duration-300 group-hover:text-primary-50"
+                className="absolute -right-4 -top-4 text-[8rem] font-black text-border leading-none select-none pointer-events-none transition-colors duration-300 group-hover:text-navy-tint"
               >
                 {`0${idx + 1}`}
               </div>
@@ -52,21 +52,21 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ problems, intro }) => 
               <div className="relative z-10">
                 {/* Icon + Number row */}
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-primary-50 text-primary-600 transition-colors duration-300 group-hover:bg-primary-100">
+                  <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-navy-tint text-navy transition-colors duration-300 group-hover:bg-navy-tint">
                     {problemIcons[problem.id] || <Flame className="w-6 h-6" />}
                   </div>
-                  <span className="text-sm font-semibold text-slate-400 tracking-wider uppercase">
+                  <span className="text-sm font-semibold text-muted tracking-wider uppercase">
                     {`0${idx + 1}`}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold text-slate-900 mb-3 leading-snug">
+                <h3 className="text-xl font-bold text-ink mb-3 leading-snug">
                   {problem.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-body leading-relaxed">
                   {problem.description}
                 </p>
               </div>

@@ -12,46 +12,46 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
     'https://scholar.google.com/citations?user=NbHWfiMAAAAJ';
 
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <footer className="bg-ink text-on-dark pt-16 pb-12 border-t border-body">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Column 1: Identity & Background */}
           <div className="lg:col-span-2">
-            <a href="#/" className="text-2xl font-bold text-white tracking-tight hover:text-blue-400 transition-colors">
+            <a href="#/" className="text-2xl font-bold text-surface tracking-tight hover:text-on-dark transition-colors">
               Dr. Shalaka Vilas Shinde
             </a>
-            <p className="mt-3 text-slate-400 text-sm leading-relaxed max-w-md">
+            <p className="mt-3 text-on-dark text-sm leading-relaxed max-w-md">
               Materials Researcher and Technical Lead specializing in thermal spray coatings, microstructural design, process optimization, and production scaling for extreme industrial environments.
             </p>
-            <div className="flex items-center gap-2 mt-4 text-xs text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-blue-400" />
+            <div className="flex items-center gap-2 mt-4 text-xs text-on-dark">
+              <MapPin className="w-3.5 h-3.5 text-on-dark" />
               <span>{contact.location}</span>
             </div>
           </div>
 
           {/* Column 2: Navigation Links */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-surface mb-4">
               Navigation
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#expertise" className="hover:text-white transition-colors">
+                <a href="#expertise" className="hover:text-surface transition-colors">
                   Core Competencies
                 </a>
               </li>
               <li>
-                <a href="#impact" className="hover:text-white transition-colors">
+                <a href="#impact" className="hover:text-surface transition-colors">
                   Industrial Impact
                 </a>
               </li>
               <li>
-                <a href="#credentials" className="hover:text-white transition-colors">
+                <a href="#credentials" className="hover:text-surface transition-colors">
                   Credentials & Publications
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-white transition-colors">
+                <a href="#contact" className="hover:text-surface transition-colors">
                   Get in Touch
                 </a>
               </li>
@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
 
           {/* Column 3: Connect & Research Links */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-surface mb-4">
               Connect & Research
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -69,9 +69,9 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
                   href={`https://linkedin.com/in/${contact.linkedin}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-surface transition-colors"
                 >
-                  <Globe className="w-4 h-4 text-blue-400" />
+                  <Globe className="w-4 h-4 text-on-dark" />
                   <span>LinkedIn Profile</span>
                 </a>
               </li>
@@ -80,9 +80,9 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
                   href={scholarUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-surface transition-colors"
                 >
-                  <GraduationCap className="w-4 h-4 text-blue-400" />
+                  <GraduationCap className="w-4 h-4 text-on-dark" />
                   <span>Google Scholar</span>
                 </a>
               </li>
@@ -91,18 +91,18 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
                   href="/Shalaka_Shinde_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-surface transition-colors"
                 >
-                  <FileText className="w-4 h-4 text-blue-400" />
+                  <FileText className="w-4 h-4 text-on-dark" />
                   <span>Download Resume (PDF)</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-surface transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-blue-400" />
+                  <Mail className="w-4 h-4 text-on-dark" />
                   <span>{contact.email}</span>
                 </a>
               </li>
@@ -111,11 +111,11 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
         </div>
 
         {/* Bottom divider and copyright */}
-        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+        <div className="pt-8 border-t border-body flex flex-col sm:flex-row justify-between items-center text-xs text-on-dark gap-4">
           <p>
             &copy; {currentYear} Dr. Shalaka Vilas Shinde. All rights reserved.
           </p>
-          <p className="text-slate-400">
+          <p className="text-on-dark">
             Thermal Spray & Materials Science
           </p>
         </div>

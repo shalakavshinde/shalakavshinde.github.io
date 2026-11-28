@@ -13,10 +13,10 @@ export const NumberField: React.FC<NumberFieldProps> = ({ label, value, onChange
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-body mb-1.5">
         {label}
       </label>
-      <div className="flex rounded-lg border border-slate-300 bg-white transition focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-100">
+      <div className="flex rounded-lg border border-border bg-surface transition focus-within:border-navy focus-within:ring-2 focus-within:ring-navy-tint">
         <input
           id={id}
           type="number"
@@ -24,15 +24,15 @@ export const NumberField: React.FC<NumberFieldProps> = ({ label, value, onChange
           step="any"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full min-w-0 px-3 py-2 bg-transparent text-slate-900 tabular-nums rounded-l-lg focus:outline-none"
+          className="w-full min-w-0 px-3 py-2 bg-transparent text-ink tabular-nums rounded-l-lg focus:outline-none"
         />
         {unit && (
-          <span className="flex items-center px-3 text-sm text-slate-500 border-l border-slate-200 bg-slate-50 rounded-r-lg whitespace-nowrap">
+          <span className="flex items-center px-3 text-sm text-muted border-l border-border bg-background rounded-r-lg whitespace-nowrap">
             {unit}
           </span>
         )}
       </div>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
 };
@@ -47,8 +47,8 @@ interface SegmentedProps<T extends string> {
 export function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
   return (
     <div>
-      <div className="text-sm font-medium text-slate-700 mb-1.5">{label}</div>
-      <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200">
+      <div className="text-sm font-medium text-body mb-1.5">{label}</div>
+      <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-navy-tint border border-border">
         {options.map((opt) => (
           <button
             key={opt.value}
@@ -57,7 +57,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
             aria-checked={value === opt.value}
             onClick={() => onChange(opt.value)}
             className={`px-3 py-1.5 rounded-md text-sm font-medium transition ${
-              value === opt.value ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              value === opt.value ? 'bg-navy text-surface shadow-sm' : 'text-body hover:text-ink'
             }`}
           >
             {opt.label}
@@ -69,15 +69,15 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
 }
 
 export const Panel: React.FC<{ title: string; children: ReactNode }> = ({ title, children }) => (
-  <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-    <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-5">{title}</h3>
+  <div className="bg-surface rounded-2xl border border-border shadow-sm p-6">
+    <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-5">{title}</h3>
     <div className="space-y-5">{children}</div>
   </div>
 );
 
 export const FieldGroup: React.FC<{ title?: string; children: ReactNode }> = ({ title, children }) => (
   <div>
-    {title && <div className="text-sm font-semibold text-slate-900 mb-3">{title}</div>}
+    {title && <div className="text-sm font-semibold text-ink mb-3">{title}</div>}
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{children}</div>
   </div>
 );
@@ -93,16 +93,16 @@ export const Result: React.FC<ResultProps> = ({ label, value, unit, primary }) =
   <div
     className={
       primary
-        ? 'sm:col-span-2 rounded-xl bg-blue-900 text-white p-5 shadow-sm'
-        : 'rounded-xl bg-slate-50 border border-slate-200 p-4'
+        ? 'sm:col-span-2 rounded-xl bg-navy text-surface p-5 shadow-sm'
+        : 'rounded-xl bg-surface border border-border p-4'
     }
   >
-    <div className={`text-xs font-semibold uppercase tracking-wider ${primary ? 'text-blue-100' : 'text-slate-500'}`}>
+    <div className={`text-xs font-semibold uppercase tracking-wider ${primary ? 'text-on-dark' : 'text-muted'}`}>
       {label}
     </div>
     <div className="mt-1.5 flex items-baseline gap-1.5">
-      <span className={`font-bold tabular-nums ${primary ? 'text-3xl' : 'text-xl text-slate-900'}`}>{value}</span>
-      {unit && <span className={`text-sm ${primary ? 'text-blue-100' : 'text-slate-500'}`}>{unit}</span>}
+      <span className={`font-bold tabular-nums ${primary ? 'text-3xl' : 'text-xl text-ink'}`}>{value}</span>
+      {unit && <span className={`text-sm ${primary ? 'text-on-dark' : 'text-muted'}`}>{unit}</span>}
     </div>
   </div>
 );
@@ -112,7 +112,7 @@ export const Results: React.FC<{ children: ReactNode }> = ({ children }) => (
 );
 
 export const Warning: React.FC<{ children: ReactNode }> = ({ children }) => (
-  <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+  <div className="flex gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm text-gold-text">
     <TriangleAlert className="w-4 h-4 mt-0.5 flex-shrink-0" />
     <span>{children}</span>
   </div>
@@ -120,17 +120,17 @@ export const Warning: React.FC<{ children: ReactNode }> = ({ children }) => (
 
 /** Equations and assumptions shown under the results. */
 export const Method: React.FC<{ equations: string[]; notes?: ReactNode[] }> = ({ equations, notes }) => (
-  <div className="rounded-2xl border border-slate-200 bg-white/70 p-6">
-    <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">How it's calculated</h3>
+  <div className="rounded-2xl border border-border bg-surface p-6">
+    <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-4">How it's calculated</h3>
     <div className="space-y-1.5 overflow-x-auto">
       {equations.map((eq) => (
-        <code key={eq} className="block font-mono text-sm text-slate-800 whitespace-pre">
+        <code key={eq} className="block font-mono text-sm text-body whitespace-pre">
           {eq}
         </code>
       ))}
     </div>
     {notes && notes.length > 0 && (
-      <ul className="mt-4 space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+      <ul className="mt-4 space-y-1.5 text-sm text-body list-disc pl-5">
         {notes.map((note, i) => (
           <li key={i}>{note}</li>
         ))}

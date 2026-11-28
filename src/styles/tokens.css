@@ -1,0 +1,16 @@
+/* Design tokens: the ONLY colors allowed on this site.
+   This file is the single place hex values may appear (see scripts/check-colors.mjs).
+   Tailwind's theme.colors (tailwind.config.js) points at these variables. */
+:root {
+  --color-ink: #0F172A;        /* headings, footer background */
+  --color-body: #475569;       /* paragraph text; footer divider lines */
+  --color-muted: #64748B;      /* small/secondary text, small icons */
+  --color-border: #E2E8F0;     /* borders, dividers, large decorative numbers */
+  --color-background: #F8FAFC; /* page background, alternating sections */
+  --color-surface: #FFFFFF;    /* cards, alternating sections, text on navy */
+  --color-navy: #1E3A8A;       /* brand: buttons, links, eyebrow labels, journal names, drawings */
+  --color-navy-tint: #E8EBF3;  /* pill/chip/icon-tile backgrounds, hover fills */
+  --color-gold: #C9A227;       /* accents in drawings and award graphics (never small text) */
+  --color-gold-text: #8A6D12;  /* gold-colored text on light backgrounds */
+  --color-on-dark: #CBD5E1;    /* footer body text and links */
+}

@@ -7,11 +7,11 @@ export default function CoatingFailureTallIllustration({ className = "" }: { cla
     <marker id="pubt-gar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#C9A227" stroke="none"/></marker></defs>
     <path d="M95 10V1180" strokeDasharray="14 4 2 4" strokeOpacity="0.2"/>
     <path d="M95 40V78" stroke="#C9A227" strokeWidth="1" strokeDasharray="3 3"/>
-    <circle cx="95" cy="34" r="7" fill="#D4AF37" fillOpacity="0.35" stroke="#C9A227" strokeWidth="1.2"/>
-    <ellipse cx="95" cy="92" rx="28" ry="7" fill="#D4AF37" fillOpacity="0.35" stroke="#C9A227" strokeWidth="1.2"/>
+    <circle cx="95" cy="34" r="7" fill="#C9A227" fillOpacity="0.35" stroke="#C9A227" strokeWidth="1.2"/>
+    <ellipse cx="95" cy="92" rx="28" ry="7" fill="#C9A227" fillOpacity="0.35" stroke="#C9A227" strokeWidth="1.2"/>
     <rect x="58" y="99" width="74" height="40" fill="url(#pubt-hh)" strokeOpacity="0.45"/>
     <path d="M95 150V196" strokeOpacity="0.6" strokeWidth="1.2" markerEnd="url(#pubt-ar)"/>
-    <rect x="40" y="210" width="110" height="28" fill="#D4AF37" fillOpacity="0.16" stroke="none"/>
+    <rect x="40" y="210" width="110" height="28" fill="#C9A227" fillOpacity="0.16" stroke="none"/>
     <path d="M40 210H150" stroke="#C9A227" strokeWidth="1.2"/>
     <path d="M43 217q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0" stroke="#C9A227" strokeWidth="0.8" strokeOpacity="0.7"/>
     <path d="M43 226q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0" stroke="#C9A227" strokeWidth="0.8" strokeOpacity="0.7"/>
@@ -19,7 +19,7 @@ export default function CoatingFailureTallIllustration({ className = "" }: { cla
     <path d="M122.0 214 L119.5 219 L124.5 224 L119.5 229" stroke="#1e3a8a" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round"/>
     <rect x="40" y="238" width="110" height="56" fill="url(#pubt-hh)" strokeOpacity="0.45"/>
     <path d="M95 310V356" strokeOpacity="0.6" strokeWidth="1.2" markerEnd="url(#pubt-ar)"/>
-    <rect x="40" y="372" width="110" height="140" fill="#D4AF37" fillOpacity="0.16" stroke="none"/>
+    <rect x="40" y="372" width="110" height="140" fill="#C9A227" fillOpacity="0.16" stroke="none"/>
     <path d="M40 372H150" stroke="#C9A227" strokeWidth="1.2"/>
     <path d="M43 379q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0" stroke="#C9A227" strokeWidth="0.8" strokeOpacity="0.7"/>
     <path d="M43 388q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0" stroke="#C9A227" strokeWidth="0.8" strokeOpacity="0.7"/>
@@ -40,18 +40,18 @@ export default function CoatingFailureTallIllustration({ className = "" }: { cla
     <rect x="40" y="512" width="110" height="84" fill="url(#pubt-hh)" strokeOpacity="0.45"/>
     <path d="M118 372 L115 378 L121 384 L115 390 L121 396 L115 402" stroke="#1e3a8a" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
     <path d="M56 512Q66 505 78 512Z" fill="#1e3a8a" fillOpacity="0.55" stroke="#1e3a8a" strokeWidth="0.8"/>
-    <rect x="44" y="432" width="102" height="22" rx="3" fill="#fff" fillOpacity="0.9" stroke="none"/>
+    <rect x="44" y="432" width="102" height="22" rx="3" fill="#FFFFFF" fillOpacity="0.9" stroke="none"/>
     <text x="95" y="447" fontFamily="inherit" fontSize="11.5" fontWeight="700" textAnchor="middle" fill="#1e3a8a" stroke="none">E<tspan fontSize="8" dy="3">c</tspan><tspan dy="-3">, ν</tspan><tspan fontSize="8" dy="3">c</tspan><tspan dy="-3">, Γ</tspan><tspan fontSize="8" dy="3">c</tspan><tspan dy="-3">, Γ</tspan><tspan fontSize="8" dy="3" fontStyle="italic">int</tspan></text>
-    <rect x="70" y="545" width="50" height="20" rx="3" fill="#fff" fillOpacity="0.9" stroke="none"/>
+    <rect x="70" y="545" width="50" height="20" rx="3" fill="#FFFFFF" fillOpacity="0.9" stroke="none"/>
     <text x="95" y="559" fontFamily="inherit" fontSize="11.5" fontWeight="700" textAnchor="middle" fill="#1e3a8a" stroke="none">E<tspan fontSize="8" dy="3">s</tspan><tspan dy="-3">, ν</tspan><tspan fontSize="8" dy="3">s</tspan></text>
     <path d="M34 478H10" stroke="#C9A227" strokeWidth="4" strokeLinecap="round" markerEnd="url(#pubt-gar)"/>
     <path d="M156 478H180" stroke="#C9A227" strokeWidth="4" strokeLinecap="round" markerEnd="url(#pubt-gar)"/>
-    <text x="20" y="466" fontFamily="Georgia, serif" fontStyle="italic" fontSize="17" fontWeight="700" fill="#C9A227" stroke="none" textAnchor="middle">σ</text>
-    <text x="168" y="466" fontFamily="Georgia, serif" fontStyle="italic" fontSize="17" fontWeight="700" fill="#C9A227" stroke="none" textAnchor="middle">σ</text>
+    <text x="20" y="466" fontFamily="Georgia, serif" fontStyle="italic" fontSize="17" fontWeight="700" fill="#8A6D12" stroke="none" textAnchor="middle">σ</text>
+    <text x="168" y="466" fontFamily="Georgia, serif" fontStyle="italic" fontSize="17" fontWeight="700" fill="#8A6D12" stroke="none" textAnchor="middle">σ</text>
     <path d="M95 608V654" strokeOpacity="0.6" strokeWidth="1.2" markerEnd="url(#pubt-ar)"/>
     <path d="M40 680H52" stroke="#C9A227" strokeWidth="1.4"/>
     <text x="60" y="684" fontFamily="inherit" fontSize="10" fontWeight="700" letterSpacing="1.4" fill="#1e3a8a" fillOpacity="0.55" stroke="none">FAILURE MODES</text>
-    <rect x="40" y="720" width="110" height="44" fill="#D4AF37" fillOpacity="0.16" stroke="none"/>
+    <rect x="40" y="720" width="110" height="44" fill="#C9A227" fillOpacity="0.16" stroke="none"/>
     <path d="M40 720H150" stroke="#C9A227" strokeWidth="1.2"/>
     <path d="M43 727q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0" stroke="#C9A227" strokeWidth="0.8" strokeOpacity="0.7"/>
     <path d="M43 737q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0q5 -2.5 10 0" stroke="#C9A227" strokeWidth="0.8" strokeOpacity="0.7"/>
@@ -64,12 +64,12 @@ export default function CoatingFailureTallIllustration({ className = "" }: { cla
     <path d="M120 720 L117 726 L123 732 L117 738 L123 744 L117 750" stroke="#1e3a8a" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/>
     <path d="M140 720 L137 726 L143 732 L137 738 L143 744 L137 750" stroke="#1e3a8a" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/>
     <rect x="40" y="952" width="110" height="56" fill="url(#pubt-hh)" strokeOpacity="0.45"/>
-    <path d="M40 906Q52.0 912 64 902L64 942Q52.0 946 40 944Z" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
-    <path d="M67 906Q80.5 912 94 902L94 942Q80.5 946 67 944Z" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
-    <path d="M97 906Q109.5 912 122 902L122 942Q109.5 946 97 944Z" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
-    <path d="M125 906Q137.5 912 150 902L150 942Q137.5 946 125 944Z" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
+    <path d="M40 906Q52.0 912 64 902L64 942Q52.0 946 40 944Z" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
+    <path d="M67 906Q80.5 912 94 902L94 942Q80.5 946 67 944Z" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
+    <path d="M97 906Q109.5 912 122 902L122 942Q109.5 946 97 944Z" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
+    <path d="M125 906Q137.5 912 150 902L150 942Q137.5 946 125 944Z" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
     <rect x="40" y="1132" width="110" height="56" fill="url(#pubt-hh)" strokeOpacity="0.45"/>
-    <path d="M40 1088Q100 1088 150 1062L150 1100Q100 1130 40 1132Z" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
+    <path d="M40 1088Q100 1088 150 1062L150 1100Q100 1130 40 1132Z" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1.1"/>
     <path d="M40 1088Q100 1088 150 1062" stroke="#C9A227" strokeWidth="1.5"/>
     <path d="M78 1130Q116 1124 150 1102" stroke="#1e3a8a" strokeOpacity="0.35" strokeDasharray="3 3"/>
     <path d="M102 34H194" strokeOpacity="0.45" strokeWidth="0.8"/><circle cx="102" cy="34" r="1.8" fill="#1e3a8a" fillOpacity="0.7" stroke="none"/>

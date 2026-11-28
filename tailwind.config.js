@@ -1,26 +1,36 @@
 /** @type {import('tailwindcss').Config} */
+
+// The site's fixed 11-token palette. Values live in src/styles/tokens.css;
+// Tailwind only references the CSS variables so there is one source of truth.
+// theme.colors is REPLACED (not extended): Tailwind's default palette is unavailable.
+const token = (name) => `var(--color-${name})`;
+
 export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      ink: token('ink'),
+      body: token('body'),
+      muted: token('muted'),
+      border: token('border'),
+      background: token('background'),
+      surface: token('surface'),
+      navy: token('navy'),
+      'navy-tint': token('navy-tint'),
+      gold: token('gold'),
+      'gold-text': token('gold-text'),
+      'on-dark': token('on-dark'),
+    },
     extend: {
-      colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
-        },
-      }
+      // Defaults Tailwind would otherwise derive from its (now removed) default palette
+      borderColor: { DEFAULT: token('border') },
+      ringColor: { DEFAULT: token('navy') },
+      ringOffsetColor: { DEFAULT: token('surface') },
     },
   },
   plugins: [],

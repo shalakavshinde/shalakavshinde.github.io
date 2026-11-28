@@ -16,7 +16,7 @@ export default function TatSchematicIllustration({ className = "" }: { className
     
         {/* top loading fixture with pin hole */}
         <path d="M68 80H122V140H68Z" fill="url(#tat-hh)"/>
-        <circle cx="95" cy="106" r="10" fill="#fff"/>
+        <circle cx="95" cy="106" r="10" fill="#FFFFFF"/>
         {/* top mating substrate */}
         <rect x="40" y="140" width="110" height="140" fill="url(#tat-hh)"/>
         {/* adhesive (top) */}
@@ -31,16 +31,16 @@ export default function TatSchematicIllustration({ className = "" }: { className
         <rect x="40" y="394" width="110" height="140" fill="url(#tat-hh)"/>
         {/* bottom loading fixture with pin hole */}
         <path d="M68 534H122V594H68Z" fill="url(#tat-hh)"/>
-        <circle cx="95" cy="568" r="10" fill="#fff"/>
+        <circle cx="95" cy="568" r="10" fill="#FFFFFF"/>
     
         {/* diameter dimension */}
-        <rect x="68" y="152" width="54" height="16" fill="#fff" stroke="none"/>
+        <rect x="68" y="152" width="54" height="16" fill="#FFFFFF" stroke="none"/>
         <path d="M44 160H66M124 160H146" strokeWidth="0.8"/>
         <path d="M44 157L40 160L44 163M146 157L150 160L146 163" strokeWidth="0.8"/>
       </g>
     
       {/* gold: coating layer (thermal spray, lamellar splats) */}
-      <rect x="40" y="300" width="110" height="30" fill="#D4AF37" fillOpacity="0.16" stroke="none"/>
+      <rect x="40" y="300" width="110" height="30" fill="#C9A227" fillOpacity="0.16" stroke="none"/>
       <path d="M40 300H150" stroke="#C9A227" strokeWidth="1.2"/>
       <path d="M40 330Q46 327 52 330T64 330T76 330T88 330T100 330T112 330T124 330T136 330T150 330" stroke="#C9A227" strokeWidth="1.2"/>
       <g stroke="#C9A227" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.85">

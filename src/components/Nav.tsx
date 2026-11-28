@@ -10,7 +10,7 @@ export const Nav: React.FC<NavProps> = () => {
   const navRef = useRef<HTMLElement>(null);
 
   const navLinkClass =
-    'text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors';
+    'text-body hover:text-ink hover:bg-navy-tint px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors';
 
   // Close mobile menu when clicking outside or pressing Escape
   useEffect(() => {
@@ -50,12 +50,12 @@ export const Nav: React.FC<NavProps> = () => {
   ];
 
   return (
-    <nav ref={navRef} className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <nav ref={navRef} className="sticky top-0 z-50 bg-surface backdrop-blur-md border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <a href="#/" className="font-bold text-slate-900 text-xl tracking-tight hover:text-blue-900 transition-colors">
+            <a href="#/" className="font-bold text-ink text-xl tracking-tight hover:text-navy transition-colors">
               S. Shinde
             </a>
           </div>
@@ -89,7 +89,7 @@ export const Nav: React.FC<NavProps> = () => {
             </a>
             <a
               href="#contact"
-              className="text-white bg-blue-900 hover:bg-blue-800 px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors shadow-sm ml-2"
+              className="text-surface bg-navy hover:bg-ink px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors shadow-sm ml-2"
             >
               Contact
             </a>
@@ -101,14 +101,14 @@ export const Nav: React.FC<NavProps> = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-900/30 transition-colors"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-body hover:text-ink hover:bg-navy-tint focus:outline-none focus:ring-2 focus:ring-navy-tint transition-colors"
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6 text-slate-900" aria-hidden="true" />
+                <X className="w-6 h-6 text-ink" aria-hidden="true" />
               ) : (
-                <Menu className="w-6 h-6 text-slate-900" aria-hidden="true" />
+                <Menu className="w-6 h-6 text-ink" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -117,7 +117,7 @@ export const Nav: React.FC<NavProps> = () => {
 
       {/* Mobile/Tablet Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 pt-2 pb-6 shadow-lg animate-in fade-in duration-150">
+        <div className="lg:hidden bg-surface backdrop-blur-md border-b border-border px-4 pt-2 pb-6 shadow-lg animate-in fade-in duration-150">
           <div className="flex flex-col space-y-1">
             {navLinks.map((item) => {
               const Icon = item.icon;
@@ -130,14 +130,14 @@ export const Nav: React.FC<NavProps> = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium transition-colors ${
                     item.label === 'Contact'
-                      ? 'bg-blue-900 text-white hover:bg-blue-800 mt-2 justify-center'
-                      : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-navy text-surface hover:bg-ink mt-2 justify-center'
+                      : 'text-body hover:text-ink hover:bg-navy-tint'
                   }`}
                 >
-                  <Icon className={`w-5 h-5 ${item.label === 'Contact' ? 'text-white' : 'text-blue-900'}`} />
+                  <Icon className={`w-5 h-5 ${item.label === 'Contact' ? 'text-surface' : 'text-navy'}`} />
                   <span>{item.label}</span>
                   {item.external && (
-                    <span className="text-xs text-slate-400 ml-auto uppercase tracking-wider">External</span>
+                    <span className="text-xs text-muted ml-auto uppercase tracking-wider">External</span>
                   )}
                 </a>
               );

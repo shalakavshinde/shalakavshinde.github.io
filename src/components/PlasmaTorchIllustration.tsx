@@ -43,7 +43,7 @@ export default function PlasmaTorchIllustration({ className = "" }: { className?
           <path d="M150 220V156" markerEnd="url(#torch-ar)"/>
         </g>
 
-            <path d="M470 116Q570 98 680 74V186Q570 162 470 144Z" fill="#D4AF37" fillOpacity="0.16" stroke="none"/>
+            <path d="M470 116Q570 98 680 74V186Q570 162 470 144Z" fill="#C9A227" fillOpacity="0.16" stroke="none"/>
         <path d="M470 116Q570 98 680 74M470 144Q570 162 680 186" stroke="#C9A227" strokeDasharray="4 4" strokeWidth="1.2"/>
         <path d="M184 130C220 126 250 134 290 129S370 133 405 130S436 124 446 120" stroke="#C9A227" strokeWidth="5.8" strokeLinecap="round"/>
 

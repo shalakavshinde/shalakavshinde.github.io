@@ -37,7 +37,7 @@ function App() {
   }, [onTools]);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#eef0f5', position: 'relative' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-background)', position: 'relative' }}>
       <div className="relative flex flex-col flex-grow" style={{ zIndex: 1 }}>
         <Nav onTools={onTools} />
         <main className="flex-grow">

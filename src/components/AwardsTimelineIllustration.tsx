@@ -7,24 +7,24 @@ export default function AwardsTimelineIllustration({ className = "" }: { classNa
     <path d="M34 26V640" strokeOpacity="0.45" strokeWidth="1.4"/>
     <path d="M29 640H39" strokeOpacity="0.45" strokeWidth="1.4"/>
     <path d="M45 66H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="66" r="10" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1"/>
+    <circle cx="34" cy="66" r="10" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1"/>
     <circle cx="34" cy="66" r="5" fill="#C9A227" stroke="none"/>
     <path d="M45 143H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="143" r="10" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1"/>
+    <circle cx="34" cy="143" r="10" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1"/>
     <circle cx="34" cy="143" r="5" fill="#C9A227" stroke="none"/>
     <path d="M45 220H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="220" r="10" fill="#D4AF37" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1"/>
+    <circle cx="34" cy="220" r="10" fill="#C9A227" fillOpacity="0.16" stroke="#C9A227" strokeWidth="1"/>
     <circle cx="34" cy="220" r="5" fill="#C9A227" stroke="none"/>
     <path d="M40 337H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="337" r="4.5" fill="#fff" stroke="#C9A227" strokeWidth="1.4"/>
+    <circle cx="34" cy="337" r="4.5" fill="#FFFFFF" stroke="#C9A227" strokeWidth="1.4"/>
     <path d="M40 396H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="396" r="4.5" fill="#fff" stroke="#C9A227" strokeWidth="1.4"/>
+    <circle cx="34" cy="396" r="4.5" fill="#FFFFFF" stroke="#C9A227" strokeWidth="1.4"/>
     <path d="M40 455H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="455" r="4.5" fill="#fff" stroke="#C9A227" strokeWidth="1.4"/>
+    <circle cx="34" cy="455" r="4.5" fill="#FFFFFF" stroke="#C9A227" strokeWidth="1.4"/>
     <path d="M40 514H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="514" r="4.5" fill="#fff" stroke="#C9A227" strokeWidth="1.4"/>
+    <circle cx="34" cy="514" r="4.5" fill="#FFFFFF" stroke="#C9A227" strokeWidth="1.4"/>
     <path d="M40 573H54" strokeOpacity="0.45" strokeWidth="0.8"/>
-    <circle cx="34" cy="573" r="4.5" fill="#fff" stroke="#C9A227" strokeWidth="1.4"/>
+    <circle cx="34" cy="573" r="4.5" fill="#FFFFFF" stroke="#C9A227" strokeWidth="1.4"/>
     <path d="M28 36H40" stroke="#C9A227" strokeWidth="1.4"/>
     <text x="60" y="40" fontFamily="inherit" fontSize="10" fontWeight="700" letterSpacing="1.4" fill="#1e3a8a" fillOpacity="0.55" stroke="none">RESEARCH &amp; INDUSTRY</text>
     <text x="60" y="70" fontFamily="inherit" fontSize="11" fontWeight="700" letterSpacing="0.5" fill="#1e3a8a" fillOpacity="0.6" stroke="none">2022</text>
