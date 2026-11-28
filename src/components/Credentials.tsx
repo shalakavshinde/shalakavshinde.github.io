@@ -66,41 +66,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           </button>
         </div>
 
-        <div className="xl:grid xl:grid-cols-[23%_1fr] xl:items-stretch xl:gap-10">
-          {/* Column stretches to the tab content's height; the sticky illustration stays in flow,
-              so the row is never shorter than the drawing (short tabs can't overflow the section). */}
-          <div className="hidden xl:block relative">
-            {/* Blueprint rail along the column's right edge, ending in a gold ring */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-px">
-              <div className="blueprint-rail absolute inset-x-0 top-0 bottom-2" />
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border-[1.4px] border-[#C9A227] bg-white" />
-            </div>
-            {/* Sticky (top = nav 64px + 24px) unless the active drawing is taller than the screen
-                and scrolls with its list. Only the active drawing is in flow, so the column's height
-                follows it; inactive drawings sit on top of it (absolute) while they fade out. */}
-            <div className={`relative pr-5 ${activeScrolls ? '' : 'sticky top-[88px]'}`}>
-              {tabIllustrations.map(({ tab, Illustration, scrollsWithList }) => {
-                const active = activeTab === tab;
-                return (
-                  <div
-                    key={tab}
-                    aria-hidden={active ? undefined : true}
-                    className={`flex justify-center items-start motion-safe:transition-[opacity,transform] motion-safe:duration-[250ms] motion-safe:ease-out ${active ? 'relative opacity-100' : 'absolute left-0 right-5 top-0 opacity-0 pointer-events-none motion-safe:translate-y-1.5'}`}
-                  >
-                    <Illustration
-                      className={
-                        scrollsWithList
-                          ? 'w-full h-auto'
-                          : /* Height capped to the viewport below the nav (64px + 48px); aspect ratio preserved */
-                            'w-auto h-auto max-w-full max-h-[calc(100vh-112px)]'
-                      }
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
+        <div className="xl:grid xl:grid-cols-[1fr_23%] xl:items-stretch xl:gap-10">
           {/* Block wrapper so the content keeps its full max-w-4xl width inside the grid cell */}
           <div>
         <div className="max-w-4xl mx-auto">
@@ -190,6 +156,40 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
             </div>
           )}
         </div>
+          </div>
+
+          {/* Column stretches to the tab content's height; the sticky illustration stays in flow,
+              so the row is never shorter than the drawing (short tabs can't overflow the section). */}
+          <div className="hidden xl:block relative">
+            {/* Blueprint rail along the column's left edge (between content and drawing), ending in a gold ring */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-px">
+              <div className="blueprint-rail absolute inset-x-0 top-0 bottom-2" />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border-[1.4px] border-[#C9A227] bg-white" />
+            </div>
+            {/* Sticky (top = nav 64px + 24px) unless the active drawing is taller than the screen
+                and scrolls with its list. Only the active drawing is in flow, so the column's height
+                follows it; inactive drawings sit on top of it (absolute) while they fade out. */}
+            <div className={`relative pl-5 ${activeScrolls ? '' : 'sticky top-[88px]'}`}>
+              {tabIllustrations.map(({ tab, Illustration, scrollsWithList }) => {
+                const active = activeTab === tab;
+                return (
+                  <div
+                    key={tab}
+                    aria-hidden={active ? undefined : true}
+                    className={`flex justify-center items-start motion-safe:transition-[opacity,transform] motion-safe:duration-[250ms] motion-safe:ease-out ${active ? 'relative opacity-100' : 'absolute left-5 right-0 top-0 opacity-0 pointer-events-none motion-safe:translate-y-1.5'}`}
+                  >
+                    <Illustration
+                      className={
+                        scrollsWithList
+                          ? 'w-full h-auto'
+                          : /* Height capped to the viewport below the nav (64px + 48px); aspect ratio preserved */
+                            'w-auto h-auto max-w-full max-h-[calc(100vh-112px)]'
+                      }
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
