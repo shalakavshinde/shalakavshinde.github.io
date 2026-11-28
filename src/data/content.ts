@@ -44,9 +44,12 @@ export interface Award {
 
 export interface Education {
   degree: string;
+  degreeLink?: string;
   institution: string;
+  affiliation?: { name: string; link: string };
   period: string;
   details: string;
+  dissertation?: string;
 }
 
 export interface Service {
@@ -210,14 +213,17 @@ export const education: Education[] = [
   {
     degree: "Doctor of Philosophy in Materials Science",
     institution: "Stony Brook University, USA",
-    period: "2016 - 2022",
-    details: "CGPA 4.0/ 4.0. Academic Excellence Award. Dissertation: Mechanisms of Segmentation and Delamination Cracking in Plasma Sprayed Ceramic Coatings."
+    affiliation: { name: "Center for Thermal Spray Research (CTSR)", link: "https://www.stonybrook.edu/ctsr/" },
+    period: "2016 – 2022",
+    details: "CGPA 4.0/4.0 · Academic Excellence Award",
+    dissertation: "Mechanisms of Segmentation and Delamination Cracking in Plasma Sprayed Ceramic Coatings"
   },
   {
     degree: "Bachelor of Science (Research), Major in Materials Science",
+    degreeLink: "https://bs-ug.iisc.ac.in",
     institution: "Indian Institute of Science, India",
-    period: "2012 - 2016",
-    details: "CGPA 4.0/4.0. Graduated with First Class."
+    period: "2012 – 2016",
+    details: "CGPA 4.0/4.0 · Graduated with First Class"
   }
 ];
 

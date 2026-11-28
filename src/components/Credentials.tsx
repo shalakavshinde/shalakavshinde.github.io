@@ -1,6 +1,21 @@
 import { useState } from 'react';
 import type { Publication, Award, Education, Service } from '../data/content';
-import { FileText, Trophy, GraduationCap, Users, ExternalLink } from 'lucide-react';
+import { FileText, Trophy, GraduationCap, Users } from 'lucide-react';
+import { ExternalTextLink } from './ExternalTextLink';
+import CoatingFailureIllustration from './CoatingFailureIllustration';
+import AwardsTimelineIllustration from './AwardsTimelineIllustration';
+import EducationLogosIllustration from './EducationLogosIllustration';
+import ServiceIllustration from './ServiceIllustration';
+
+type Tab = 'publications' | 'awards' | 'education' | 'service';
+
+// Illustration shown beside each tab's content (xl screens only)
+const tabIllustrations: { tab: Tab; Illustration: React.FC<{ className?: string }> }[] = [
+  { tab: 'publications', Illustration: CoatingFailureIllustration },
+  { tab: 'awards', Illustration: AwardsTimelineIllustration },
+  { tab: 'education', Illustration: EducationLogosIllustration },
+  { tab: 'service', Illustration: ServiceIllustration },
+];
 
 interface CredentialsProps {
   publications: Publication[];
@@ -10,7 +25,7 @@ interface CredentialsProps {
 }
 
 export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, education, serviceList }) => {
-  const [activeTab, setActiveTab] = useState<'publications' | 'awards' | 'education' | 'service'>('publications');
+  const [activeTab, setActiveTab] = useState<Tab>('publications');
 
   return (
     <section id="credentials" className="py-24 bg-white/70">
@@ -23,25 +38,25 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 mb-12 border-b border-slate-200 pb-px">
-          <button 
+          <button
             onClick={() => setActiveTab('publications')}
             className={`px-4 py-3 font-medium text-sm rounded-t-lg transition-colors flex items-center gap-2 ${activeTab === 'publications' ? 'bg-primary-50 text-primary-700 border-b-2 border-primary-600' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
           >
             <FileText className="w-4 h-4" /> Publications
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('awards')}
             className={`px-4 py-3 font-medium text-sm rounded-t-lg transition-colors flex items-center gap-2 ${activeTab === 'awards' ? 'bg-primary-50 text-primary-700 border-b-2 border-primary-600' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
           >
             <Trophy className="w-4 h-4" /> Awards
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('education')}
             className={`px-4 py-3 font-medium text-sm rounded-t-lg transition-colors flex items-center gap-2 ${activeTab === 'education' ? 'bg-primary-50 text-primary-700 border-b-2 border-primary-600' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
           >
             <GraduationCap className="w-4 h-4" /> Education
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('service')}
             className={`px-4 py-3 font-medium text-sm rounded-t-lg transition-colors flex items-center gap-2 ${activeTab === 'service' ? 'bg-primary-50 text-primary-700 border-b-2 border-primary-600' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
           >
@@ -49,24 +64,35 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           </button>
         </div>
 
+        <div className="xl:grid xl:grid-cols-[20%_1fr] xl:gap-10">
+          <div className="hidden xl:block">
+            {/* All illustrations share one grid cell, so switching tabs crossfades without layout shift */}
+            <div className="sticky top-24 grid">
+              {tabIllustrations.map(({ tab, Illustration }) => {
+                const active = activeTab === tab;
+                return (
+                  <div
+                    key={tab}
+                    aria-hidden={active ? undefined : true}
+                    className={`[grid-area:1/1] flex justify-center motion-safe:transition-[opacity,transform] motion-safe:duration-[250ms] motion-safe:ease-out ${active ? 'opacity-100' : 'opacity-0 pointer-events-none motion-safe:translate-y-1.5'}`}
+                  >
+                    <Illustration className="w-full h-auto max-h-[640px]" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Block wrapper so the content keeps its full max-w-4xl width inside the grid cell */}
+          <div>
         <div className="max-w-4xl mx-auto">
           {activeTab === 'publications' && (
             <div className="space-y-6">
               {publications.map((pub) => (
                 <div key={pub.id} className="p-6 rounded-xl border border-slate-200 hover:border-primary-300 transition-colors bg-white">
-                  {pub.link ? (
-                    <a
-                      href={pub.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-lg font-bold text-slate-900 hover:text-primary-600 transition-colors group mb-2"
-                    >
-                      {pub.title}
-                      <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                    </a>
-                  ) : (
-                    <h4 className="text-lg font-bold text-slate-900 mb-2">{pub.title}</h4>
-                  )}
+                  <h4 className="text-lg font-bold text-slate-900 mb-2">
+                    {pub.link ? <ExternalTextLink href={pub.link}>{pub.title}</ExternalTextLink> : pub.title}
+                  </h4>
                   <p className="text-slate-700 mb-2">{pub.authors}</p>
                   <p className="text-sm text-slate-500 font-medium">
                     <span className="text-primary-600">{pub.journal}</span> • {pub.year} • {pub.details}
@@ -109,11 +135,23 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
               {education.map((edu, idx) => (
                 <div key={idx} className="p-6 rounded-xl border border-slate-200 bg-white">
                   <div className="flex justify-between items-start mb-2">
-                    <h4 className="text-lg font-bold text-slate-900">{edu.degree}</h4>
-                    <span className="text-sm font-medium text-slate-500">{edu.period}</span>
+                    <h4 className="text-lg font-bold text-slate-900">
+                      {edu.degreeLink ? <ExternalTextLink href={edu.degreeLink}>{edu.degree}</ExternalTextLink> : edu.degree}
+                    </h4>
+                    <span className="text-sm font-medium text-slate-500 whitespace-nowrap">{edu.period}</span>
                   </div>
-                  <p className="text-primary-600 font-medium mb-3">{edu.institution}</p>
+                  <p className={`text-primary-600 font-medium ${edu.affiliation ? 'mb-1' : 'mb-3'}`}>{edu.institution}</p>
+                  {edu.affiliation && (
+                    <p className="mb-3 text-slate-600 font-medium">
+                      <ExternalTextLink href={edu.affiliation.link}>{edu.affiliation.name}</ExternalTextLink>
+                    </p>
+                  )}
                   <p className="text-slate-600">{edu.details}</p>
+                  {edu.dissertation && (
+                    <p className="text-slate-600 mt-1">
+                      Dissertation: <em>{edu.dissertation}</em>
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -133,6 +171,8 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
               ))}
             </div>
           )}
+        </div>
+          </div>
         </div>
       </div>
     </section>

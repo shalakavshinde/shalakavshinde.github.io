@@ -2,7 +2,7 @@
 // Usage: <PlasmaTorchIllustration className="h-full max-h-[640px] w-auto" />
 export default function PlasmaTorchIllustration({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 10 318 680" fill="none" stroke="#1e3a8a" strokeWidth="1" role="img" aria-label="Section view of a cascaded plasma spray torch">
+    <svg className={className} overflow="visible" xmlns="http://www.w3.org/2000/svg" viewBox="0 10 318 680" fill="none" stroke="#1e3a8a" strokeWidth="1" role="img" aria-label="Section view of a cascaded plasma spray torch">
       <defs>
         <pattern id="torch-hh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#1e3a8a" strokeOpacity="0.5"/></pattern>
         <pattern id="torch-hx" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4M0 0H4" stroke="#1e3a8a" strokeOpacity="0.6"/></pattern>
@@ -75,7 +75,7 @@ export default function PlasmaTorchIllustration({ className = "" }: { className?
         <circle cx="146" cy="600" r="1.8"/>
       </g>
 
-        <g fontFamily="Inter, system-ui, -apple-system, Segoe UI, sans-serif" fontSize="15" fontWeight="700" stroke="none" fill="#1e3a8a">
+        <g fontFamily="inherit" fontSize="15" fontWeight="700" stroke="none" fill="#1e3a8a">
         <text x="200" y="105">Cathode</text>
         <text x="200" y="177">Gas inlet</text>
         <text x="200" y="249">Neutrodes</text>

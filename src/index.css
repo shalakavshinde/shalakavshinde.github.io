@@ -11,3 +11,29 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* External text links (ExternalTextLink): colour/weight inherited at rest;
+   blue text + gold underline on hover/focus; gold ↗ always visible. */
+@layer components {
+  .ext-link {
+    @apply transition-colors rounded-sm;
+  }
+  .ext-link:hover,
+  .ext-link:focus-visible {
+    @apply text-primary-600;
+  }
+  .ext-link:hover .ext-link-text,
+  .ext-link:focus-visible .ext-link-text {
+    text-decoration-line: underline;
+    text-decoration-color: #C9A227;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .ext-link:focus-visible {
+    @apply outline-none ring-2 ring-primary-600 ring-offset-2;
+  }
+  .ext-link-icon {
+    color: #C9A227;
+    font-size: 0.8em;
+  }
+}
