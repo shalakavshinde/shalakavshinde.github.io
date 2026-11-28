@@ -36,4 +36,15 @@ html {
     color: #C9A227;
     font-size: 0.8em;
   }
+
+  /* Dash-dot blueprint line (14px dash, 4px gap, 2px dot, 4px gap), navy at 20% */
+  .blueprint-rail {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(30 58 138 / 0.2) 0 14px,
+      transparent 14px 18px,
+      rgb(30 58 138 / 0.2) 18px 20px,
+      transparent 20px 24px
+    );
+  }
 }

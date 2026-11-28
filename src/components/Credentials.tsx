@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Publication, Award, Education, Service } from '../data/content';
 import { FileText, Trophy, GraduationCap, Users } from 'lucide-react';
 import { ExternalTextLink } from './ExternalTextLink';
-import CoatingFailureIllustration from './CoatingFailureIllustration';
+import CoatingFailureTallIllustration from './CoatingFailureTallIllustration';
 import AwardsTimelineIllustration from './AwardsTimelineIllustration';
 import EducationLogosIllustration from './EducationLogosIllustration';
 import ServiceIllustration from './ServiceIllustration';
@@ -10,8 +10,9 @@ import ServiceIllustration from './ServiceIllustration';
 type Tab = 'publications' | 'awards' | 'education' | 'service';
 
 // Illustration shown beside each tab's content (xl screens only)
-const tabIllustrations: { tab: Tab; Illustration: React.FC<{ className?: string }> }[] = [
-  { tab: 'publications', Illustration: CoatingFailureIllustration },
+// scrollsWithList: the drawing is taller than the screen, so it isn't sticky or height-capped
+const tabIllustrations: { tab: Tab; Illustration: React.FC<{ className?: string }>; scrollsWithList?: boolean }[] = [
+  { tab: 'publications', Illustration: CoatingFailureTallIllustration, scrollsWithList: true },
   { tab: 'awards', Illustration: AwardsTimelineIllustration },
   { tab: 'education', Illustration: EducationLogosIllustration },
   { tab: 'service', Illustration: ServiceIllustration },
@@ -26,6 +27,7 @@ interface CredentialsProps {
 
 export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, education, serviceList }) => {
   const [activeTab, setActiveTab] = useState<Tab>('publications');
+  const activeScrolls = tabIllustrations.find((t) => t.tab === activeTab)?.scrollsWithList ?? false;
 
   return (
     <section id="credentials" className="py-24 bg-white/70">
@@ -64,19 +66,35 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           </button>
         </div>
 
-        <div className="xl:grid xl:grid-cols-[20%_1fr] xl:gap-10">
-          <div className="hidden xl:block">
-            {/* All illustrations share one grid cell, so switching tabs crossfades without layout shift */}
-            <div className="sticky top-24 grid">
-              {tabIllustrations.map(({ tab, Illustration }) => {
+        <div className="xl:grid xl:grid-cols-[23%_1fr] xl:items-stretch xl:gap-10">
+          {/* Column stretches to the tab content's height; the sticky illustration stays in flow,
+              so the row is never shorter than the drawing (short tabs can't overflow the section). */}
+          <div className="hidden xl:block relative">
+            {/* Blueprint rail along the column's right edge, ending in a gold ring */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-px">
+              <div className="blueprint-rail absolute inset-x-0 top-0 bottom-2" />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border-[1.4px] border-[#C9A227] bg-white" />
+            </div>
+            {/* Sticky (top = nav 64px + 24px) unless the active drawing is taller than the screen
+                and scrolls with its list. Only the active drawing is in flow, so the column's height
+                follows it; inactive drawings sit on top of it (absolute) while they fade out. */}
+            <div className={`relative pr-5 ${activeScrolls ? '' : 'sticky top-[88px]'}`}>
+              {tabIllustrations.map(({ tab, Illustration, scrollsWithList }) => {
                 const active = activeTab === tab;
                 return (
                   <div
                     key={tab}
                     aria-hidden={active ? undefined : true}
-                    className={`[grid-area:1/1] flex justify-center motion-safe:transition-[opacity,transform] motion-safe:duration-[250ms] motion-safe:ease-out ${active ? 'opacity-100' : 'opacity-0 pointer-events-none motion-safe:translate-y-1.5'}`}
+                    className={`flex justify-center items-start motion-safe:transition-[opacity,transform] motion-safe:duration-[250ms] motion-safe:ease-out ${active ? 'relative opacity-100' : 'absolute left-0 right-5 top-0 opacity-0 pointer-events-none motion-safe:translate-y-1.5'}`}
                   >
-                    <Illustration className="w-full h-auto max-h-[640px]" />
+                    <Illustration
+                      className={
+                        scrollsWithList
+                          ? 'w-full h-auto'
+                          : /* Height capped to the viewport below the nav (64px + 48px); aspect ratio preserved */
+                            'w-auto h-auto max-w-full max-h-[calc(100vh-112px)]'
+                      }
+                    />
                   </div>
                 );
               })}
