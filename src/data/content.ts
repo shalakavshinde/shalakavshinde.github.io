@@ -140,9 +140,9 @@ export const publications: Publication[] = [
     authors: "S Shinde, S Sampath",
     journal: "Journal of Thermal Spray Technology",
     year: "2022",
-    details: "31 (8), 2247–2279 · First Author · DOI: 10.1007/s11666-022-01452-3",
-    link: "https://link.springer.com/article/10.1007/S11666-022-01468-Z",
-    awards: ["JTST Vol. 31 Best Paper Award (2023)", "JTST Outstanding Review Award (2022)"]
+    details: "31 (8), 2247–2279 · First Author · DOI: 10.1007/s11666-022-01468-z",
+    link: "https://link.springer.com/article/10.1007/s11666-022-01468-z",
+    awards: ["JTST Outstanding Review Award (2022)"]
   },
   {
     id: "pub2",
