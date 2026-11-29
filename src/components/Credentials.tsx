@@ -4,7 +4,7 @@ import { FileText, Trophy, GraduationCap, Users } from 'lucide-react';
 import { ExternalTextLink } from './ExternalTextLink';
 import OlympiadsCard from './OlympiadsCard';
 import CoatingFailureTallIllustration from './CoatingFailureTallIllustration';
-import AwardsTimelineIllustration from './AwardsTimelineIllustration';
+import AwardsStackIllustration from './AwardsStackIllustration';
 import EducationLogosIllustration from './EducationLogosIllustration';
 import ServiceIllustration from './ServiceIllustration';
 
@@ -12,9 +12,10 @@ type Tab = 'publications' | 'awards' | 'education' | 'service';
 
 // Illustration shown beside each tab's content (xl screens only)
 // scrollsWithList: the drawing is taller than the screen, so it isn't sticky or height-capped
-const tabIllustrations: { tab: Tab; Illustration: React.FC<{ className?: string }>; scrollsWithList?: boolean }[] = [
+// fullWidth: the drawing fills the column width (w-full h-auto) but stays sticky
+const tabIllustrations: { tab: Tab; Illustration: React.FC<{ className?: string }>; scrollsWithList?: boolean; fullWidth?: boolean }[] = [
   { tab: 'publications', Illustration: CoatingFailureTallIllustration, scrollsWithList: true },
-  { tab: 'awards', Illustration: AwardsTimelineIllustration },
+  { tab: 'awards', Illustration: AwardsStackIllustration, fullWidth: true },
   { tab: 'education', Illustration: EducationLogosIllustration },
   { tab: 'service', Illustration: ServiceIllustration },
 ];
@@ -177,7 +178,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                 and scrolls with its list. Only the active drawing is in flow, so the column's height
                 follows it; inactive drawings sit on top of it (absolute) while they fade out. */}
             <div className={`relative pl-5 ${activeScrolls ? '' : 'sticky top-[88px]'}`}>
-              {tabIllustrations.map(({ tab, Illustration, scrollsWithList }) => {
+              {tabIllustrations.map(({ tab, Illustration, scrollsWithList, fullWidth }) => {
                 const active = activeTab === tab;
                 return (
                   <div
@@ -187,7 +188,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                   >
                     <Illustration
                       className={
-                        scrollsWithList
+                        scrollsWithList || fullWidth
                           ? 'w-full h-auto'
                           : /* Height capped to the viewport below the nav (64px + 48px); aspect ratio preserved */
                             'w-auto h-auto max-w-full max-h-[calc(100vh-112px)]'
