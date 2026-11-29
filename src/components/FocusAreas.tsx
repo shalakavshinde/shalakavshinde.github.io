@@ -14,7 +14,7 @@ const getIcon = (index: number) => {
 
 export const FocusAreas: React.FC<FocusAreasProps> = ({ areas }) => {
   return (
-    <section id="expertise" className="py-24 bg-surface">
+    <section id="expertise" className="bp bp--grid py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-base text-navy font-semibold tracking-wide uppercase">Core Competencies</h2>

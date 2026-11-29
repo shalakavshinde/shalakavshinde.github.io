@@ -12,7 +12,7 @@ export const Footer: React.FC<FooterProps> = ({ contact }) => {
     'https://scholar.google.com/citations?user=NbHWfiMAAAAJ';
 
   return (
-    <footer className="bg-ink text-on-dark pt-16 pb-12 border-t border-body">
+    <footer className="bp bp--footer bg-ink text-on-dark pt-16 pb-12 border-t border-body">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Column 1: Identity & Background */}

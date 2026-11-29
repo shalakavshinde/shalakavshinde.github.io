@@ -17,7 +17,7 @@ const problemIcons: Record<string, React.ReactNode> = {
 
 export const CaseStudies: React.FC<CaseStudiesProps> = ({ problems, intro }) => {
   return (
-    <section id="impact" className="py-24 bg-background">
+    <section id="impact" className="bp bp--impact py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">

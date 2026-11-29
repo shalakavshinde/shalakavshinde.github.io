@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Blueprint backgrounds — shalakavshinde.com
+   Matches the approved canvas preview (Nov 29, 2026).
+   SVGs live in /public/bg/  →  served at /bg/*.svg
+   Colors used by the drawings: line #CBD5E1, gold-tint #E4D193 (baked into the SVGs)
+   Grid: grid-dots.svg tile, #CBD5E1 small dots every 24px + larger dots every 120px
+   ========================================================================== */
+
+/* Shared: every decorated section */
+.bp {
+  position: relative;
+  overflow: hidden;   /* drawings run off the edges, cropped cleanly */
+  isolation: isolate; /* keeps drawings behind this section's content only */
+}
+.bp::before,
+.bp::after {
+  content: "";
+  position: absolute;
+  z-index: -1;        /* above the section background, below all content */
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* 1. HERO — rotor shaft, large, running off both edges, faded behind the name and bio */
+.bp--hero::before {
+  left: -8%;
+  right: -8%;
+  top: 40px;
+  bottom: -140px;
+  background-image: url("/bg/rotor-shaft.svg");
+  background-size: cover;
+  background-position: center 70%;
+  /* Mask = union of three bands, so the shaft shows only in the left margin, the
+     right margin and below the buttons, never behind the name, bio or buttons.
+     This box is 116% of the hero's width (left/right: -8%), so in its % units:
+     50% hero = 43.1034%, 8% hero = 6.8966%, 100% hero = 86.2069%.
+     Desktop (lg, >=1024px): the max-w-7xl container's content edge is
+     max(32px, 50% - 608px); the text column starts 384px in (photo 320 + gap 64)
+     and is at most 768px wide (max-w-3xl). The buttons end 128px (pb-32) above the
+     hero bottom = 268px above this box's bottom (bottom: -140px). */
+  --cl: max(32px, 43.1034% - 608px);
+  --tl: calc(var(--cl) + 384px + 6.8966%);
+  --tr-gap: calc(100% - min(var(--cl) + 1152px, 86.2069% - var(--cl)) - 6.8966%);
+  --hero-mask-image: linear-gradient(to right, #000 calc(var(--tl) - 40px), transparent calc(var(--tl) - 16px)), linear-gradient(to left, #000 calc(var(--tr-gap) - 40px), transparent calc(var(--tr-gap) - 16px)), linear-gradient(to bottom, transparent calc(100% - 260px), #000 calc(100% - 200px));
+  -webkit-mask-image: var(--hero-mask-image);
+          mask-image: var(--hero-mask-image);
+}
+/* Tablets (641-1023px): photo and text stack and centre; the text column is
+   max-w-3xl (768px) centred inside 24px side padding */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .bp--hero::before {
+    --tl: calc(max(24px, 43.1034% - 384px) + 6.8966%);
+    --tr-gap: var(--tl);
+  }
+}
+
+/* 2. CORE COMPETENCIES + 4. EVIDENCE OF EXCELLENCE — engineering grid paper (white sections) */
+.bp--grid::before {
+  inset: 0;
+  background-image: url("/bg/grid-dots.svg");      /* small dots every 24px, a larger dot every 120px */
+  background-size: 120px 120px;
+  background-position: 0 0;
+  background-repeat: repeat;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0,0,0,0.45) 0%, #000 100%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0,0,0,0.45) 0%, #000 100%);
+}
+
+/* 3. INDUSTRIAL PROBLEMS I SOLVE — full blade on the left, full vane doublet on the right */
+.bp--impact::before {
+  left: 30px;
+  top: 300px;
+  width: 300px;
+  height: 711px;
+  background-image: url("/bg/turbine-blade.svg");
+  background-size: contain;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+}
+.bp--impact::after {
+  right: 0;
+  top: 880px;
+  width: 440px;
+  height: 571px;
+  background-image: url("/bg/turbine-vanes.svg");
+  background-size: contain;
+  background-position: center;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 85%);
+          mask-image: linear-gradient(to left, #000 45%, transparent 85%);
+}
+
+/* 5. LET'S COLLABORATE — bladed disk, upright, on both sides */
+.bp--contact::before,
+.bp--contact::after {
+  top: 40px;
+  width: 460px;
+  height: 531px;
+  background-image: url("/bg/bladed-disk.svg");
+  background-size: contain;
+  background-position: center;
+}
+.bp--contact::before {
+  left: -150px;
+  -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 92%);
+          mask-image: linear-gradient(to right, #000 45%, transparent 92%);
+}
+.bp--contact::after {
+  right: -150px;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 92%);
+          mask-image: linear-gradient(to left, #000 45%, transparent 92%);
+}
+
+/* 6. FOOTER (dark navy) — faint turbofan echo in the right corner */
+.bp--footer::before {
+  right: -260px;
+  top: -60px;
+  width: 900px;
+  height: 470px;
+  background-image: url("/bg/turbofan-section.svg");
+  background-size: contain;
+  background-position: center;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(to left, #000 40%, transparent 90%);
+          mask-image: linear-gradient(to left, #000 40%, transparent 90%);
+}
+
+/* Industrial Problems: below ~1700px the side margins are too narrow, so the
+   blade and vanes move up beside the heading and intro paragraph */
+/* Widths are capped so the drawings never enter the centred 896px intro block
+   (max-w-4xl): calc(47% - 448px) = (50% - 448px) margin minus the 3% inset. */
+@media (max-width: 1699px) {
+  .bp--impact::before { left: 3%; top: 40px; width: min(127px, calc(47% - 448px)); height: 300px; }
+  .bp--impact::after  { right: 3%; top: 30px; width: min(240px, calc(47% - 448px)); height: 312px; }
+}
+@media (max-width: 1100px) {
+  /* No room beside the intro text: hide both Impact drawings */
+  .bp--impact::before,
+  .bp--impact::after  { display: none; }
+}
+
+/* Tablets: pull side drawings further into the margins */
+@media (max-width: 1024px) {
+  .bp--contact::before { left: -260px; }
+  .bp--contact::after  { right: -260px; }
+}
+
+/* Phones: one calm drawing per section at most */
+@media (max-width: 640px) {
+  .bp--hero::before {               /* shaft becomes a thin strip along the bottom */
+    left: -40%; right: -40%; top: auto; bottom: -40px; height: 220px;
+    /* fully transparent from 66% up (145px of 220px), which is below the last button row */
+    -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 66%);
+            mask-image: linear-gradient(to top, #000 30%, transparent 66%);
+  }
+  .bp--impact::after,
+  .bp--contact::after,
+  .bp--footer::before { display: none; }
+  .bp--contact::before { left: -200px; width: 320px; height: 369px; }
+}
+
+@media print {
+  .bp::before, .bp::after { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Site-specific override (added on integration)
+   Track Record & Credibility has a position:sticky illustration column.
+   overflow:hidden on an ancestor stops sticky from working, and this
+   section's grid paper is inset:0, so nothing needs cropping here.
+   -------------------------------------------------------------------------- */
+#credentials.bp {
+  overflow: visible;
+}

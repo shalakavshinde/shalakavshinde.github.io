@@ -7,7 +7,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ content }) => {
   return (
-    <section className="relative pt-20 pb-32 overflow-hidden bg-background">
+    <section className="bp bp--hero relative pt-20 pb-32 overflow-hidden bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-12 lg:gap-16 items-center">
           {/* Text */}

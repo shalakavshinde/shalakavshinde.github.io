@@ -13,6 +13,15 @@ const TEXT_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.css', '.scss',
 const PALETTE_HEX = new Set(
   ['#0F172A', '#475569', '#64748B', '#E2E8F0', '#F8FAFC', '#FFFFFF', '#1E3A8A', '#E8EBF3', '#C9A227', '#8A6D12', '#CBD5E1'],
 );
+// Narrow, documented exceptions (nothing else may use these values):
+// - The blueprint background drawings (public/bg/*.svg, used only as CSS background
+//   images) bake in a gold-tint stroke that is intentionally kept as supplied.
+const EXTRA_HEX_BY_PATH = [{ prefix: 'public/bg/', hex: new Set(['#E4D193']) }];
+// - CSS masks use black only for its alpha channel (nothing is painted), so black is
+//   allowed inside mask-image declarations.
+const MASK_LINE = /mask-image\s*:/;
+const MASK_ALPHA = /#000\b|#000000\b|rgba?\(\s*0\s*,\s*0\s*,\s*0\s*(?:,\s*[\d.]+\s*)?\)/g;
+
 const TOKENS = new Set([
   'ink', 'body', 'muted', 'border', 'background', 'surface', 'navy', 'navy-tint', 'gold', 'gold-text', 'on-dark',
   'transparent', 'current', 'inherit',
@@ -65,15 +74,19 @@ const problems = [];
 for (const file of files) {
   const rel = relative(ROOT, file);
   if (EXEMPT.has(rel)) continue;
-  readFileSync(file, 'utf8')
-    .split('\n')
-    .forEach((line, i) => {
-      for (const rule of RULES) {
-        for (const m of line.matchAll(rule.re)) {
-          if (rule.bad(m[0], m[1])) problems.push(`${rel}:${i + 1}  ${m[0]}  (${rule.name})`);
-        }
+  let text = readFileSync(file, 'utf8');
+  // Comments in CSS are documentation, not colors in use (keep newlines so line numbers stay right)
+  if (/\.s?css$/.test(file)) text = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+  const extraHex = new Set(EXTRA_HEX_BY_PATH.filter((e) => rel.startsWith(e.prefix)).flatMap((e) => [...e.hex]));
+  text.split('\n').forEach((raw, i) => {
+    const line = MASK_LINE.test(raw) ? raw.replace(MASK_ALPHA, '') : raw;
+    for (const rule of RULES) {
+      for (const m of line.matchAll(rule.re)) {
+        if (rule.name.startsWith('hex') && extraHex.has(m[0].toUpperCase())) continue;
+        if (rule.bad(m[0], m[1])) problems.push(`${rel}:${i + 1}  ${m[0]}  (${rule.name})`);
       }
-    });
+    }
+  });
 }
 
 if (problems.length) {

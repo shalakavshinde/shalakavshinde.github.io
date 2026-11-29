@@ -30,7 +30,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
   const activeScrolls = tabIllustrations.find((t) => t.tab === activeTab)?.scrollsWithList ?? false;
 
   return (
-    <section id="credentials" className="py-24 bg-surface">
+    <section id="credentials" className="bp bp--grid py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-base text-navy font-semibold tracking-wide uppercase">Evidence of Excellence</h2>
