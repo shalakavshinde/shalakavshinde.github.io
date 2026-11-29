@@ -17,7 +17,7 @@ const tabIllustrations: { tab: Tab; Illustration: React.FC<{ className?: string 
   { tab: 'publications', Illustration: CoatingFailureTallIllustration, scrollsWithList: true },
   { tab: 'awards', Illustration: AwardsStackIllustration, fullWidth: true },
   { tab: 'education', Illustration: EducationLogosIllustration },
-  { tab: 'service', Illustration: ServiceIllustration },
+  { tab: 'service', Illustration: ServiceIllustration, fullWidth: true },
 ];
 
 interface CredentialsProps {

@@ -17,10 +17,11 @@ const PALETTE_HEX = new Set(
 // - The blueprint background drawings (public/bg/*.svg, used only as CSS background
 //   images) bake in a gold-tint stroke that is intentionally kept as supplied.
 // - The Awards-tab drawing (AwardsStackIllustration) keeps its supplied gold-tint and
-//   cream fills; these two values are allowed in that one file only.
+//   cream fills, and the Service-tab drawing its gold-tint star glow; allowed in those files only.
 const EXTRA_HEX_BY_PATH = [
   { prefix: 'public/bg/', hex: new Set(['#E4D193']) },
   { prefix: 'src/components/AwardsStackIllustration.tsx', hex: new Set(['#E4D193', '#F6EFD6']) },
+  { prefix: 'src/components/ServiceIllustration.tsx', hex: new Set(['#E4D193']) },
 ];
 // - CSS masks use black only for its alpha channel (nothing is painted), so black is
 //   allowed inside mask-image declarations.
