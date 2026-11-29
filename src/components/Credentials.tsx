@@ -28,6 +28,8 @@ interface CredentialsProps {
 export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, education, serviceList }) => {
   const [activeTab, setActiveTab] = useState<Tab>('publications');
   const activeScrolls = tabIllustrations.find((t) => t.tab === activeTab)?.scrollsWithList ?? false;
+  // Newest first; within the same year, most-cited first
+  const sortedPublications = [...publications].sort((a, b) => Number(b.year) - Number(a.year) || b.citations - a.citations);
 
   return (
     <section id="credentials" className="bp bp--grid py-24 bg-surface">
@@ -72,14 +74,17 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
         <div className="max-w-4xl mx-auto">
           {activeTab === 'publications' && (
             <div className="space-y-6">
-              {publications.map((pub) => (
+              {sortedPublications.map((pub) => (
                 <div key={pub.id} className="p-6 rounded-xl border border-border hover:border-navy-tint transition-colors bg-background">
-                  <h4 className="text-lg font-bold text-ink mb-2">
-                    {pub.link ? <ExternalTextLink href={pub.link}>{pub.title}</ExternalTextLink> : pub.title}
-                  </h4>
+                  <div className="flex justify-between items-start gap-3 mb-2">
+                    <h4 className="text-lg font-bold text-ink">
+                      {pub.link ? <ExternalTextLink href={pub.link}>{pub.title}</ExternalTextLink> : pub.title}
+                    </h4>
+                    <span className="px-2 py-1 rounded text-xs font-semibold bg-navy-tint text-body whitespace-nowrap shrink-0">{pub.year}</span>
+                  </div>
                   <p className="text-body mb-2">{pub.authors}</p>
                   <p className="text-sm text-muted font-medium">
-                    <span className="text-navy">{pub.journal}</span> • {pub.year} • {pub.details}
+                    <span className="text-navy">{pub.journal}</span> • {pub.details}
                   </p>
                   {pub.awards && pub.awards.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -102,10 +107,10 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                   <div className="bg-navy-tint text-navy p-3 rounded-lg shrink-0">
                     <Trophy className="w-6 h-6" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-3 mb-1">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex justify-between items-start gap-3 mb-1">
                       <h4 className="text-lg font-bold text-ink">{award.title}</h4>
-                      <span className="px-2 py-1 rounded text-xs font-semibold bg-navy-tint text-body">{award.year}</span>
+                      <span className="px-2 py-1 rounded text-xs font-semibold bg-navy-tint text-body whitespace-nowrap shrink-0">{award.year}</span>
                     </div>
                     <p className="text-body">{award.description}</p>
                   </div>
@@ -118,11 +123,11 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
             <div className="space-y-6">
               {education.map((edu, idx) => (
                 <div key={idx} className="p-6 rounded-xl border border-border bg-background">
-                  <div className="flex justify-between items-start mb-2">
+                  <div className="flex justify-between items-start gap-3 mb-2">
                     <h4 className="text-lg font-bold text-ink">
                       {edu.degreeLink ? <ExternalTextLink href={edu.degreeLink}>{edu.degree}</ExternalTextLink> : edu.degree}
                     </h4>
-                    <span className="text-sm font-medium text-muted whitespace-nowrap">{edu.period}</span>
+                    <span className="px-2 py-1 rounded text-xs font-semibold bg-navy-tint text-body whitespace-nowrap shrink-0">{edu.period}</span>
                   </div>
                   <p className={`text-navy font-medium ${edu.affiliation ? 'mb-1' : 'mb-3'}`}>{edu.institution}</p>
                   {edu.affiliation && (
@@ -145,9 +150,9 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
             <div className="space-y-6">
               {serviceList.map((service, idx) => (
                 <div key={idx} className="p-6 rounded-xl border border-border bg-background">
-                  <div className="flex justify-between items-start mb-2">
+                  <div className="flex justify-between items-start gap-3 mb-2">
                     <h4 className="text-lg font-bold text-ink">{service.role}</h4>
-                    <span className="text-sm font-medium text-muted">{service.years}</span>
+                    <span className="px-2 py-1 rounded text-xs font-semibold bg-navy-tint text-body whitespace-nowrap shrink-0">{service.years}</span>
                   </div>
                   <p className="text-navy font-medium mb-2">{service.organization}</p>
                   <p className="text-body">{service.details}</p>

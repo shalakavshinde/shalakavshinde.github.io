@@ -30,6 +30,8 @@ export interface Publication {
   authors: string;
   journal: string;
   year: string;
+  /** Google Scholar citation count (Nov 29, 2026); used only to order the list, not displayed */
+  citations: number;
   details: string;
   link?: string;
   awards?: string[];
@@ -140,6 +142,7 @@ export const publications: Publication[] = [
     authors: "S Shinde, S Sampath",
     journal: "Journal of Thermal Spray Technology",
     year: "2022",
+    citations: 67,
     details: "31 (8), 2247–2279 · First Author · DOI: 10.1007/s11666-022-01468-z",
     link: "https://link.springer.com/article/10.1007/s11666-022-01468-z",
     awards: ["JTST Outstanding Review Award (2022)"]
@@ -150,6 +153,7 @@ export const publications: Publication[] = [
     authors: "S Shinde, S Sampath",
     journal: "Acta Materialia",
     year: "2021",
+    citations: 55,
     details: "215, 117074 · First Author · DOI: 10.1016/j.actamat.2021.117074",
     link: "https://www.sciencedirect.com/science/article/abs/pii/S1359645421004547"
   },
@@ -159,6 +163,7 @@ export const publications: Publication[] = [
     authors: "S Shinde, E Gildersleeve, C Johnson, S Sampath",
     journal: "Acta Materialia",
     year: "2020",
+    citations: 111,
     details: "183, 196–206 · First Author · DOI: 10.1016/j.actamat.2019.11.009",
     link: "https://www.sciencedirect.com/science/article/abs/pii/S1359645419307244"
   },
@@ -168,6 +173,7 @@ export const publications: Publication[] = [
     authors: "SV Shinde, S Sampath",
     journal: "Journal of the European Ceramic Society",
     year: "2022",
+    citations: 34,
     details: "42 (3), 1077–1087 · First Author",
     link: "https://www.sciencedirect.com/science/article/abs/pii/S0955221921007986"
   },
@@ -177,6 +183,7 @@ export const publications: Publication[] = [
     authors: "AK Mishra, A Pagare, SV Shinde, S Sampath, BN Jaya",
     journal: "Journal of the European Ceramic Society",
     year: "2022",
+    citations: 6,
     details: "42 (15), 7166–7173 · Third Author",
     link: "https://www.sciencedirect.com/science/article/abs/pii/S0955221922006665"
   }
@@ -229,29 +236,33 @@ export const education: Education[] = [
 
 export const serviceList: Service[] = [
   {
-    role: "Member, Accepted Practices Committee (2026)",
+    role: "Member, Accepted Practices Committee",
+    years: "2026",
     organization: "ASM Thermal Spray Society (TSS)",
     details: "Accepted Practices Committee — contributing to the development and standardization of industry-wide accepted practices in thermal spray technology.",
   },
   {
-    role: "Selection Committee Member (2024 - Present)",
+    role: "Selection Committee Member",
+    years: "2024 – Present",
     organization: "Journal of Thermal Spray Technology Best Paper Awards",
     details: "Vol. 32 and Vol. 33",
   },
   {
-    role: "Peer Reviewer (2023 - Present)",
+    role: "Peer Reviewer",
+    years: "2023 – Present",
     organization: "Acta Materialia / Scripta Materialia",
-    details: "Reviewed multiple submissions ensuring journal quality. Also awarded Certificate of Excellence for the review work in (2023)",
-    years: "2023 - 2024"
+    details: "Reviewed multiple submissions ensuring journal quality. Also awarded Certificate of Excellence for the review work in (2023)"
   },
   {
-    role: "Peer Reviewer (2024- Present)",
+    role: "Peer Reviewer",
+    years: "2024 – Present",
     organization: "Journal of Surface Coating Technology",
     details: "Reviewed 5+ submissions.",
 
   },
   {
-    role: "Peer Reviewer (2024 - Present)",
+    role: "Peer Reviewer",
+    years: "2024 – Present",
     organization: "Journal of Thermal Spray Technology",
     details: "Reviewed 5+ submissions.",
 
