@@ -73,7 +73,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           {activeTab === 'publications' && (
             <div className="space-y-6">
               {publications.map((pub) => (
-                <div key={pub.id} className="p-6 rounded-xl border border-border hover:border-navy-tint transition-colors bg-surface">
+                <div key={pub.id} className="p-6 rounded-xl border border-border hover:border-navy-tint transition-colors bg-background">
                   <h4 className="text-lg font-bold text-ink mb-2">
                     {pub.link ? <ExternalTextLink href={pub.link}>{pub.title}</ExternalTextLink> : pub.title}
                   </h4>
@@ -84,7 +84,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                   {pub.awards && pub.awards.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
                       {pub.awards.map((award, idx) => (
-                        <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-background text-gold-text">
+                        <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface text-gold-text">
                           {award}
                         </span>
                       ))}
@@ -98,7 +98,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           {activeTab === 'awards' && (
             <div className="space-y-6">
               {awards.map((award) => (
-                <div key={award.id} className="flex gap-6 p-6 rounded-xl border border-border bg-surface items-start">
+                <div key={award.id} className="flex gap-6 p-6 rounded-xl border border-border bg-background items-start">
                   <div className="bg-navy-tint text-navy p-3 rounded-lg shrink-0">
                     <Trophy className="w-6 h-6" />
                   </div>
@@ -117,7 +117,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           {activeTab === 'education' && (
             <div className="space-y-6">
               {education.map((edu, idx) => (
-                <div key={idx} className="p-6 rounded-xl border border-border bg-surface">
+                <div key={idx} className="p-6 rounded-xl border border-border bg-background">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="text-lg font-bold text-ink">
                       {edu.degreeLink ? <ExternalTextLink href={edu.degreeLink}>{edu.degree}</ExternalTextLink> : edu.degree}
@@ -144,7 +144,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
           {activeTab === 'service' && (
             <div className="space-y-6">
               {serviceList.map((service, idx) => (
-                <div key={idx} className="p-6 rounded-xl border border-border bg-surface">
+                <div key={idx} className="p-6 rounded-xl border border-border bg-background">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="text-lg font-bold text-ink">{service.role}</h4>
                     <span className="text-sm font-medium text-muted">{service.years}</span>

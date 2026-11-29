@@ -26,7 +26,7 @@ export const FocusAreas: React.FC<FocusAreasProps> = ({ areas }) => {
         <div className="xl:grid xl:grid-cols-[1fr_20%] xl:gap-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {areas.map((area, idx) => (
-              <div key={idx} className="relative p-6 bg-surface rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow">
+              <div key={idx} className="relative p-6 bg-background rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 inline-flex items-center justify-center rounded-xl bg-navy-tint mb-6">
                   {getIcon(idx)}
                 </div>
