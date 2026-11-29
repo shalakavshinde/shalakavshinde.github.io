@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Publication, Award, Education, Service } from '../data/content';
 import { FileText, Trophy, GraduationCap, Users } from 'lucide-react';
 import { ExternalTextLink } from './ExternalTextLink';
+import OlympiadsCard from './OlympiadsCard';
 import CoatingFailureTallIllustration from './CoatingFailureTallIllustration';
 import AwardsTimelineIllustration from './AwardsTimelineIllustration';
 import EducationLogosIllustration from './EducationLogosIllustration';
@@ -116,6 +117,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                   </div>
                 </div>
               ))}
+              <OlympiadsCard />
             </div>
           )}
 
