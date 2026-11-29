@@ -36,28 +36,17 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ problems, intro }) => 
 
         {/* Problem Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {problems.map((problem, idx) => (
+          {problems.map((problem) => (
             <div
               key={problem.id}
               className="group bg-surface rounded-2xl shadow-sm border border-border p-8 transition-all duration-300 hover:shadow-lg hover:border-navy-tint hover:-translate-y-1 relative overflow-hidden"
             >
-              {/* Subtle background number */}
-              <div
-                aria-hidden="true"
-                className="absolute -right-4 -top-4 text-[8rem] font-black text-border leading-none select-none pointer-events-none transition-colors duration-300 group-hover:text-navy-tint"
-              >
-                {`0${idx + 1}`}
-              </div>
-
               <div className="relative z-10">
-                {/* Icon + Number row */}
+                {/* Icon row */}
                 <div className="flex items-center gap-3 mb-5">
                   <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-navy-tint text-navy transition-colors duration-300 group-hover:bg-navy-tint">
                     {problemIcons[problem.id] || <Flame className="w-6 h-6" />}
                   </div>
-                  <span className="text-sm font-semibold text-muted tracking-wider uppercase">
-                    {`0${idx + 1}`}
-                  </span>
                 </div>
 
                 {/* Title */}
