@@ -149,7 +149,7 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                           edu.dissertation
                         )}
                       </em>
-                      {edu.dissertationNote && <> {edu.dissertationNote}</>}
+                      {edu.dissertationNote && <span className="block">{edu.dissertationNote}</span>}
                     </p>
                   )}
                 </div>
