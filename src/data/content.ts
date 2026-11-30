@@ -52,6 +52,10 @@ export interface Education {
   period: string;
   details: string;
   dissertation?: string;
+  /** Optional link for the dissertation title (full text / PDF) */
+  dissertationLink?: string;
+  /** Plain text shown after the italic dissertation title, e.g. where it was performed */
+  dissertationNote?: string;
 }
 
 export interface Service {
@@ -223,14 +227,18 @@ export const education: Education[] = [
     affiliation: { name: "Center for Thermal Spray Research (CTSR)", link: "https://www.stonybrook.edu/ctsr/" },
     period: "2016 – 2022",
     details: "CGPA 4.0/4.0 · Academic Excellence Award",
-    dissertation: "Mechanisms of Segmentation and Delamination Cracking in Plasma Sprayed Ceramic Coatings"
+    dissertation: "Mechanisms of Segmentation and Delamination Cracking in Plasma Sprayed Ceramic Coatings",
+    dissertationLink: "https://www.proquest.com/openview/0b2fbec069520eee87c99f1f20f8b286/1.pdf?pq-origsite=gscholar&cbl=18750&diss=y"
   },
   {
     degree: "Bachelor of Science (Research), Major in Materials Science",
     degreeLink: "https://bs-ug.iisc.ac.in",
     institution: "Indian Institute of Science, India",
     period: "2012 – 2016",
-    details: "CGPA 4.0/4.0 · Graduated with First Class"
+    details: "CGPA 4.0/4.0 · Graduated with First Class",
+    dissertation: "In-situ Residual Stress Response of Thermally Sprayed Coatings",
+    dissertationLink: "/ShalakaVShinde_UGThesis.pdf",
+    dissertationNote: "performed at GE India Technology Centre Pvt. Ltd., Bengaluru, India"
   }
 ];
 

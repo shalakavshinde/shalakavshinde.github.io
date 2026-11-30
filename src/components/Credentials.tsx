@@ -141,7 +141,15 @@ export const Credentials: React.FC<CredentialsProps> = ({ publications, awards, 
                   <p className="text-body">{edu.details}</p>
                   {edu.dissertation && (
                     <p className="text-body mt-1">
-                      Dissertation: <em>{edu.dissertation}</em>
+                      Dissertation:{' '}
+                      <em>
+                        {edu.dissertationLink ? (
+                          <ExternalTextLink href={edu.dissertationLink}>{edu.dissertation}</ExternalTextLink>
+                        ) : (
+                          edu.dissertation
+                        )}
+                      </em>
+                      {edu.dissertationNote && <> {edu.dissertationNote}</>}
                     </p>
                   )}
                 </div>
